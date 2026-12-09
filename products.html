@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Cans & Bottles — Products | AquaTrack Nagpur</title>
+  <meta name="description" content="20 litre, 15 litre, 10 litre and 5 litre RO water cans, packaged drinking water bottles and jar refills from Nagpur suppliers." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="products">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <i data-lucide="chevron-right"></i> <span>Products</span></div>
+        <h1>Water Cans, Bottles &amp; Refills</h1>
+        <p>Choose a size, add to cart or buy now. <span class="demo-chip inline"><i data-lucide="tag"></i> Sample prices</span> — suppliers don't publish rates online, so prices here are editable demo values.</p>
+      </div>
+    </section>
+    <section class="section tight-top">
+      <div class="container">
+        <div class="cat-tabs" id="catTabs" role="tablist"></div>
+        <div class="filters">
+          <div class="filter-search"><i data-lucide="search"></i><input type="text" id="productSearch" placeholder="Search products or shops…" aria-label="Search products" /></div>
+          <select class="filter-select" id="productShop" aria-label="Filter by shop"></select>
+          <select class="filter-select" id="productSort" aria-label="Sort products">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="stock">Most available</option>
+          </select>
+        </div>
+        <p class="result-count" id="productCount"></p>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

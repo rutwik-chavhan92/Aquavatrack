@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders & Order Tracking — AquaTrack Nagpur</title>
+  <meta name="description" content="Track your water can delivery live and view your order history." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="orders">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container header-flex">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> <i data-lucide="chevron-right"></i> <span>My Orders</span></div>
+          <h1>My Orders &amp; Tracking</h1>
+          <p>Live (simulated) tracking from "Order Placed" to "Delivered".</p>
+        </div>
+        <form class="track-form" id="trackForm">
+          <input id="trackInput" placeholder="Enter order ID e.g. AQ-261209-1234" aria-label="Order ID" />
+          <button class="btn btn-primary btn-sm"><i data-lucide="search"></i> Track</button>
+        </form>
+      </div>
+    </section>
+    <section class="section tight-top">
+      <div class="container">
+        <div id="trackRoot"></div>
+        <div class="card-soft history-card">
+          <div class="map-head"><div><span class="eyebrow">Order history</span><h3>Your orders</h3><p class="muted small" id="historyNote"></p></div></div>
+          <div id="orderHistory"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

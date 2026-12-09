@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaTrack — RO Water Can Delivery in Nagpur | Pure Water. Fast Delivery.</title>
+  <meta name="description" content="Order 20L, 15L, 10L and 5L RO water cans from local Nagpur suppliers. Search by area or PIN code, track orders and pay by UPI." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" style="background-image:url('images/hero.jpg')"></div>
+      <div class="hero-overlay"></div>
+      <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <span class="badge"><i data-lucide="map-pin"></i> Now serving 10 areas across Nagpur</span>
+          <h1>Pure Water, Delivered to Your <span class="hl">Doorstep.</span></h1>
+          <p class="hero-sub">Find RO water suppliers near you, order fresh water cans in seconds, pay by UPI and track delivery live — built for Nagpur homes and offices.</p>
+
+          <form class="hero-search" id="heroSearch" autocomplete="off" role="search">
+            <div class="search-field">
+              <i data-lucide="map-pin"></i>
+              <select id="heroArea" aria-label="Select your Nagpur area"></select>
+            </div>
+            <div class="search-field grow">
+              <i data-lucide="search"></i>
+              <input type="text" id="heroQuery" placeholder="Locality, shop name or PIN (e.g. 440015)" aria-label="Search by locality or PIN code" />
+            </div>
+            <button type="submit" class="btn btn-primary"><i data-lucide="store"></i> Find Water Shops</button>
+          </form>
+          <div class="quick-areas">
+            <span>Popular:</span>
+            <button type="button" data-quick-area="Manish Nagar">Manish Nagar</button>
+            <button type="button" data-quick-area="Trimurti Nagar">Trimurti Nagar</button>
+            <button type="button" data-quick-area="Nandanvan">Nandanvan</button>
+            <button type="button" data-quick-area="Dharampeth">Dharampeth</button>
+          </div>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-light btn-lg"><i data-lucide="package"></i> Explore Products</a>
+            <div class="hero-stats">
+              <div><strong id="statShops">0</strong><span>Real listings</span></div>
+              <div><strong id="statAreas">0</strong><span>Areas covered</span></div>
+              <div><strong id="statProducts">0</strong><span>Products</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="phone-mock">
+            <div class="pm-notch"></div>
+            <div class="pm-head"><i data-lucide="droplets"></i> AquaTrack</div>
+            <div class="pm-card"><img src="images/products/can-20l.svg" alt="" /><div><strong>20 L RO Can</strong><span>Manish Nagar</span></div><b>₹50</b></div>
+            <div class="pm-track">
+              <div class="pm-step done"><span></span>Order placed</div>
+              <div class="pm-step done"><span></span>Shop confirmed</div>
+              <div class="pm-step cur"><span></span>Out for delivery</div>
+            </div>
+            <div class="pm-pay"><i data-lucide="qr-code"></i> Pay via UPI</div>
+          </div>
+          <div class="float-card card-1"><i data-lucide="truck"></i><div><strong>On the way</strong><span>Arriving today</span></div></div>
+          <div class="float-card card-2"><i data-lucide="shield-check"></i><div><strong>RO purified</strong><span>Sealed cans</span></div></div>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z" fill="#fff"/></svg>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="section tight">
+      <div class="container">
+        <div class="cat-strip reveal">
+          <a href="products.html?cat=20L"><img src="images/products/can-20l.svg" alt="" /><span>20 L Can</span></a>
+          <a href="products.html?cat=15L"><img src="images/products/can-15l.svg" alt="" /><span>15 L Can</span></a>
+          <a href="products.html?cat=10L"><img src="images/products/can-10l.svg" alt="" /><span>10 L Can</span></a>
+          <a href="products.html?cat=5L"><img src="images/products/can-5l.svg" alt="" /><span>5 L Can</span></a>
+          <a href="products.html?cat=bottles"><img src="images/products/bottles.svg" alt="" /><span>Bottles</span></a>
+          <a href="products.html?cat=refill"><img src="images/products/refill.svg" alt="" /><span>Jar Refill</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POPULAR SHOPS ============ -->
+    <section class="section" id="shops">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Popular RO Water Shops</span>
+          <h2>Real suppliers from Nagpur's public listings</h2>
+          <p>Names, addresses and numbers are copied from public business directories (source linked on each card). Anything we couldn't confirm says <em>Information unavailable</em>.</p>
+        </div>
+        <div class="shop-grid" id="homeShops"></div>
+        <div class="center reveal"><a href="shops.html" class="btn btn-primary"><i data-lucide="arrow-right"></i> Find shops in your area</a></div>
+      </div>
+    </section>
+
+    <!-- ============ BEST SELLERS ============ -->
+    <section class="section section-alt" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Best-selling water cans</span>
+          <h2>Most ordered on AquaTrack</h2>
+          <p>Sample prices for the demo — editable from the admin dashboard.</p>
+        </div>
+        <div class="product-grid four" id="homeProducts"></div>
+        <div class="center reveal"><a href="products.html" class="btn btn-outline"><i data-lucide="package"></i> View all products</a></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How AquaTrack works</span>
+          <h2>Fresh water in 4 simple steps</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal"><div class="step-num">1</div><div class="step-icon"><i data-lucide="map-pin"></i></div><h3>Choose your area</h3><p>Select your Nagpur locality or enter your PIN code.</p></div>
+          <div class="step-card reveal"><div class="step-num">2</div><div class="step-icon"><i data-lucide="store"></i></div><h3>Pick a nearby shop</h3><p>Compare suppliers, call or WhatsApp them, or view them on Google Maps.</p></div>
+          <div class="step-card reveal"><div class="step-num">3</div><div class="step-icon"><i data-lucide="shopping-cart"></i></div><h3>Order &amp; pay</h3><p>Add cans to cart, pick a delivery slot and pay by UPI or cash.</p></div>
+          <div class="step-card reveal"><div class="step-num">4</div><div class="step-icon"><i data-lucide="truck"></i></div><h3>Track delivery</h3><p>Follow your order from "placed" to "delivered" in real time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE ============ -->
+    <section class="section section-dark" id="why">
+      <div class="container why-grid">
+        <div class="why-media reveal">
+          <img src="images/can-20l.jpg" alt="Stack of 20 litre water cans" loading="lazy" data-fallback />
+          <div class="why-tag"><i data-lucide="droplets"></i> RO purified · sealed cans</div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow light">Why choose AquaTrack</span>
+          <h2>Everything you need to never run out of drinking water</h2>
+          <div class="why-list">
+            <div><i data-lucide="map-pin"></i><div><h4>Hyper-local</h4><p>Search 10 Nagpur areas by locality or PIN code.</p></div></div>
+            <div><i data-lucide="shield-check"></i><div><h4>Honest information</h4><p>Real listings with sources — no fake ratings or made-up numbers.</p></div></div>
+            <div><i data-lucide="indian-rupee"></i><div><h4>UPI in one tap</h4><p>Dynamic QR and Google Pay / PhonePe / Paytm links with the exact amount.</p></div></div>
+            <div><i data-lucide="repeat"></i><div><h4>Monthly plans</h4><p>Schedule regular deliveries and manage them anytime.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What customers could say</span>
+          <h2>Customer testimonials</h2>
+          <p class="demo-inline"><i data-lucide="info"></i> Sample placeholders for the prototype — not real customer reviews.</p>
+        </div>
+        <div class="testimonial-grid" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="section section-alt" id="plans">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Subscription plans</span>
+          <h2>Subscribe once, stay hydrated all month</h2>
+          <p>*Prices and benefits are illustrative until confirmed with suppliers.</p>
+        </div>
+        <div class="plan-grid" id="homePlans"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Contact &amp; support</span>
+          <h2>We're here to help</h2>
+          <p class="muted">Questions about an order, a subscription or listing your RO shop on AquaTrack? Send us a message.</p>
+          <div class="support-cards">
+            <div class="support-card"><i data-lucide="message-circle"></i><div><strong>WhatsApp</strong><span>Tap the green button at the bottom-right</span></div></div>
+            <div class="support-card"><i data-lucide="store"></i><div><strong>Call a shop directly</strong><span>Every listed number has a Call button</span></div></div>
+            <div class="support-card"><i data-lucide="building-2"></i><div><strong>Own an RO shop?</strong><span>Choose "List my shop" in the form</span></div></div>
+          </div>
+        </div>
+        <form class="form-card reveal" id="contactForm" novalidate>
+          <h3>Send a message</h3>
+          <div class="field-row">
+            <div class="field" id="fc-name"><label>Name <span class="req">*</span></label><input name="cName" placeholder="Your name" /><div class="error-msg">Enter your name.</div></div>
+            <div class="field" id="fc-mobile"><label>Mobile <span class="req">*</span></label><input name="cMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" /><div class="error-msg">Enter a valid mobile number.</div></div>
+          </div>
+          <div class="field-row">
+            <div class="field" id="fc-email"><label>Email</label><input name="cEmail" type="email" placeholder="you@example.com" /><div class="error-msg">Enter a valid email.</div></div>
+            <div class="field"><label>Topic</label><select name="cTopic"><option>Order help</option><option>Subscription</option><option>List my shop</option><option>Feedback</option></select></div>
+          </div>
+          <div class="field" id="fc-msg"><label>Message <span class="req">*</span></label><textarea name="cMsg" placeholder="How can we help?"></textarea><div class="error-msg">Message should be at least 10 characters.</div></div>
+          <button class="btn btn-primary btn-block"><i data-lucide="send"></i> Send message</button>
+          <p class="tiny muted">Demo: messages are stored in this browser and shown in the admin dashboard.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <div class="container cta-inner">
+        <div><h2>Running low on drinking water?</h2><p>Find a supplier in your area and order in under a minute.</p></div>
+        <a href="shops.html" class="btn btn-light btn-lg"><i data-lucide="store"></i> Find Water Shops</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

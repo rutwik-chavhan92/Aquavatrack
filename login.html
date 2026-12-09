@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign up — AquaTrack Nagpur</title>
+  <meta name="description" content="Log in or create an AquaTrack account to order water cans faster." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="auth-section">
+      <div class="container auth-grid" id="authRoot">
+        <div class="auth-side reveal">
+          <span class="badge light"><i data-lucide="droplets"></i> AquaTrack</span>
+          <h1>Pure water for your home, one tap away.</h1>
+          <ul>
+            <li><i data-lucide="check-circle-2"></i> Save your address for one-tap checkout</li>
+            <li><i data-lucide="check-circle-2"></i> Track every order live</li>
+            <li><i data-lucide="check-circle-2"></i> Manage monthly subscriptions</li>
+          </ul>
+          <img src="images/products/can-20l.svg" alt="" class="auth-illus" />
+        </div>
+        <div class="auth-card reveal">
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" data-tab="login" role="tab">Login</button>
+            <button class="auth-tab" data-tab="signup" role="tab">Sign up</button>
+          </div>
+          <div class="notice warn small"><i data-lucide="shield-alert"></i><span><strong>Demo authentication:</strong> accounts are stored only in this browser's LocalStorage. This is not secure production authentication — don't use a real password.</span></div>
+
+          <form id="loginForm" class="auth-pane active" novalidate>
+            <div class="field" id="f-liId"><label>Email or mobile number</label><input id="liId" autocomplete="username" placeholder="you@example.com or 98XXXXXXXX" /><div class="error-msg">Enter a valid email or 10-digit mobile.</div></div>
+            <div class="field" id="f-liPw"><label>Password</label><div class="pw-wrap"><input id="liPw" type="password" autocomplete="current-password" placeholder="Your password" /><button type="button" class="pw-toggle" data-toggle-pw aria-label="Show password"><i data-lucide="eye"></i></button></div><div class="error-msg">Password must be at least 6 characters.</div></div>
+            <button class="btn btn-primary btn-block btn-lg"><i data-lucide="log-in"></i> Login</button>
+            <p class="center small muted">New to AquaTrack? <a href="#" data-switch="signup">Create an account</a></p>
+          </form>
+
+          <form id="signupForm" class="auth-pane" novalidate>
+            <div class="field" id="f-suName"><label>Full Name <span class="req">*</span></label><input id="suName" autocomplete="name" placeholder="e.g. Priya Deshmukh" /><div class="error-msg">Enter your full name.</div></div>
+            <div class="field-row">
+              <div class="field" id="f-suMobile"><label>Mobile Number <span class="req">*</span></label><input id="suMobile" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" /><div class="error-msg">Enter a valid 10-digit mobile.</div></div>
+              <div class="field" id="f-suEmail"><label>Email <span class="req">*</span></label><input id="suEmail" type="email" autocomplete="email" placeholder="you@example.com" /><div class="error-msg">Enter a valid email.</div></div>
+            </div>
+            <div class="field" id="f-suPw"><label>Password <span class="req">*</span></label><div class="pw-wrap"><input id="suPw" type="password" autocomplete="new-password" placeholder="Min 6 characters, letters + numbers" /><button type="button" class="pw-toggle" data-toggle-pw aria-label="Show password"><i data-lucide="eye"></i></button></div><div class="error-msg">Use at least 6 characters with letters and numbers.</div></div>
+            <div class="field" id="f-suAddress"><label>Address <span class="req">*</span></label><textarea id="suAddress" placeholder="House / flat, street, landmark"></textarea><div class="error-msg">Enter your full address.</div></div>
+            <div class="field-row">
+              <div class="field" id="f-suArea"><label>Nagpur Area <span class="req">*</span></label><select id="suArea"></select><div class="error-msg">Select your area.</div></div>
+              <div class="field" id="f-suPin"><label>PIN Code <span class="req">*</span></label><input id="suPin" maxlength="6" inputmode="numeric" placeholder="e.g. 440022" /><div class="error-msg">Enter a valid Nagpur PIN (44XXXX).</div></div>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg"><i data-lucide="user-plus"></i> Create account</button>
+            <p class="center small muted">Already registered? <a href="#" data-switch="login">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "dist",
+  "framework": null,
+  "cleanUrls": true,
+  "installCommand": "npm install --ignore-scripts"
+}

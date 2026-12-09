@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard (Prototype) — AquaTrack</title>
+  <meta name="description" content="Frontend demo admin dashboard for AquaTrack." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="section tight-top admin-section">
+      <div class="container">
+        <div class="notice warn"><i data-lucide="shield-alert"></i><span><strong>Prototype admin dashboard.</strong> Runs entirely in your browser using LocalStorage. It is <u>not</u> a secure production admin system — anyone with the page can open it.</span></div>
+
+        <div id="adminGate" class="auth-card narrow">
+          <div class="es-icon"><i data-lucide="layout-dashboard"></i></div>
+          <h2 class="center">Admin login (demo)</h2>
+          <form id="adminLogin">
+            <div class="field"><label>Username</label><input id="adUser" autocomplete="off" /></div>
+            <div class="field"><label>Password</label><input id="adPass" type="password" autocomplete="off" /></div>
+            <button class="btn btn-primary btn-block"><i data-lucide="log-in"></i> Open dashboard</button>
+          </form>
+          <p class="tiny muted center">Demo credentials: <code>admin</code> / <code>admin123</code> (change in js/config.js)</p>
+        </div>
+
+        <div id="adminDash" hidden>
+          <div class="admin-head">
+            <div><span class="eyebrow">AquaTrack</span><h1>Admin Dashboard</h1></div>
+            <div class="btn-row"><button class="btn btn-ghost btn-sm" id="seedOrders"><i data-lucide="sparkles"></i> Seed demo orders</button><button class="btn btn-ghost btn-sm" id="adminLogout"><i data-lucide="log-out"></i> Exit admin</button></div>
+          </div>
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="admin-tabs" role="tablist">
+            <button class="admin-tab active" data-pane="overview"><i data-lucide="bar-chart-3"></i> Overview</button>
+            <button class="admin-tab" data-pane="orders"><i data-lucide="clipboard-list"></i> Orders</button>
+            <button class="admin-tab" data-pane="products"><i data-lucide="package"></i> Products</button>
+            <button class="admin-tab" data-pane="shops"><i data-lucide="store"></i> RO Shops</button>
+            <button class="admin-tab" data-pane="subs"><i data-lucide="repeat"></i> Subscriptions</button>
+            <button class="admin-tab" data-pane="customers"><i data-lucide="users"></i> Customers</button>
+            <button class="admin-tab" data-pane="settings"><i data-lucide="settings"></i> Settings</button>
+          </div>
+
+          <div class="admin-pane active" id="pane-overview">
+            <div class="two-col">
+              <div class="card-soft"><h3 class="h-sm">Live orders by stage</h3><div id="stageChart" class="bar-chart"></div></div>
+              <div class="card-soft"><h3 class="h-sm">Recent contact messages</h3><div id="msgList"></div></div>
+            </div>
+          </div>
+          <div class="admin-pane" id="pane-orders"><div class="card-soft"><h3 class="h-sm">All orders</h3><p class="tiny muted">Change the stage or payment status — the customer's tracking page updates instantly. Only mark payments verified after checking your UPI app / bank statement.</p><div id="ordersTable"></div></div></div>
+          <div class="admin-pane" id="pane-products"><div class="card-soft"><div class="map-head"><h3 class="h-sm">Manage products</h3><button class="btn btn-primary btn-sm" id="addProduct"><i data-lucide="plus"></i> Add product</button></div><p class="tiny muted">Edits save automatically. Prices are demo values.</p><div id="productsTable"></div></div></div>
+          <div class="admin-pane" id="pane-shops">
+            <div class="card-soft"><h3 class="h-sm">Add a shop (demo)</h3>
+              <form id="shopForm" class="inline-form">
+                <input id="shopName" placeholder="Shop name *" />
+                <select id="shopArea"></select>
+                <input id="shopPhone" placeholder="Mobile (optional)" maxlength="10" inputmode="numeric" />
+                <input id="shopAddress" placeholder="Address (optional)" />
+                <input id="shopHours" placeholder="Hours (optional)" />
+                <button class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Add</button>
+              </form>
+              <p class="tiny muted">Only add real details you have confirmed. Admin-added shops are labelled on the site.</p>
+            </div>
+            <div class="card-soft"><h3 class="h-sm">Manage RO shops</h3><div id="shopsTable"></div></div>
+          </div>
+          <div class="admin-pane" id="pane-subs"><div class="card-soft"><h3 class="h-sm">Subscriptions</h3><div id="subsTable"></div></div></div>
+          <div class="admin-pane" id="pane-customers"><div class="card-soft"><h3 class="h-sm">Registered customers</h3><div id="customersTable"></div></div></div>
+          <div class="admin-pane" id="pane-settings">
+            <div class="card-soft"><h3 class="h-sm">Demo data</h3>
+              <p class="muted small">Useful before a presentation to start fresh.</p>
+              <div class="btn-row"><button class="btn btn-outline btn-sm" id="resetCatalogue"><i data-lucide="rotate-ccw"></i> Reset products &amp; shops</button><button class="btn btn-ghost btn-sm danger" id="resetAll"><i data-lucide="trash-2"></i> Clear all demo data</button></div>
+              <h3 class="h-sm" style="margin-top:22px">Configuration</h3>
+              <p class="muted small">UPI ID, support number, coupons, delivery charges and admin credentials are set in <code>js/config.js</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

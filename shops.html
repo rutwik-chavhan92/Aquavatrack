@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore RO Water Shops in Nagpur — Area-wise Finder | AquaTrack</title>
+  <meta name="description" content="Area-wise finder for RO water and packaged drinking water suppliers in Nagpur — search by locality or PIN code, call, WhatsApp or open in Google Maps." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shops">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <i data-lucide="chevron-right"></i> <span>Explore Shops</span></div>
+        <h1>RO Water Shops in Nagpur</h1>
+        <p>Real suppliers from public directories, organised by area. Search by locality or PIN, then call, WhatsApp or open the shop in Google Maps.</p>
+      </div>
+    </section>
+
+    <section class="section tight-top">
+      <div class="container">
+        <div class="finder-card">
+          <div class="filters">
+            <div class="filter-search">
+              <i data-lucide="search"></i>
+              <input type="text" id="shopSearch" placeholder="Search locality, shop name or PIN code…" aria-label="Search shops" />
+            </div>
+            <select class="filter-select" id="areaFilter" aria-label="Filter by area"></select>
+            <select class="filter-select" id="deliveryFilter" aria-label="Filter by delivery">
+              <option value="all">All listings</option>
+              <option value="confirmed">Delivery confirmed</option>
+              <option value="orderable">Orderable on AquaTrack</option>
+              <option value="phone">Has phone number</option>
+            </select>
+            <select class="filter-select" id="sortFilter" aria-label="Sort">
+              <option value="default">Sort: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="distance">Distance (approx.)</option>
+            </select>
+          </div>
+          <div class="filters second">
+            <select class="filter-select" id="fromArea" aria-label="My area for distance"></select>
+            <button class="btn btn-ghost btn-sm" id="useLocation"><i data-lucide="locate-fixed"></i> Use my location</button>
+            <button class="btn btn-ghost btn-sm" id="resetFilters"><i data-lucide="rotate-ccw"></i> Reset</button>
+          </div>
+          <div class="area-chips" id="areaChips" aria-label="Areas"></div>
+        </div>
+
+        <p class="result-count" id="resultCount"></p>
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <div class="map-section card-soft reveal">
+          <div class="map-head">
+            <div><span class="eyebrow">Area-wise map search</span><h3 id="areaMapTitle">RO water suppliers across Nagpur</h3></div>
+            <a id="areaMapLink" class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="#"><i data-lucide="external-link"></i> Open in Google Maps</a>
+          </div>
+          <iframe id="areaMap" class="map-embed tall" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Area map of RO water suppliers"></iframe>
+          <p class="tiny muted">The map shows Google Maps search results for the selected area — these are Google's results, not AquaTrack listings.</p>
+        </div>
+
+        <details class="other-listings card-soft">
+          <summary><i data-lucide="list"></i> Other Nagpur listings from the earlier AquaTrack directory <span class="status-badge warn">Not re-verified</span></summary>
+          <p class="tiny muted">Kept from the previous version of this project. These details were not re-checked for this release — please confirm with the business before relying on them.</p>
+          <div id="otherListings"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

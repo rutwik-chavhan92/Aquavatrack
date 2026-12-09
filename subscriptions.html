@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Water Can Subscriptions — AquaTrack Nagpur</title>
+  <meta name="description" content="Basic, Standard and Premium monthly RO water can subscription plans for Nagpur homes and offices." />
+  <meta name="theme-color" content="#0877D1" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="subscriptions">
+  <!-- Loading animation (hidden by script.js once the page is ready) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="drop-loader"><span></span></div><p>AquaTrack</p></div>
+
+  <!-- Navbar injected by script.js -->
+  <div id="navbar-root"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <i data-lucide="chevron-right"></i> <span>Subscriptions</span></div>
+        <h1>Monthly Subscriptions</h1>
+        <p>Schedule regular water can deliveries and never run out. <span class="demo-chip inline"><i data-lucide="info"></i> Illustrative prices &amp; benefits</span> — to be confirmed with actual suppliers.</p>
+      </div>
+    </section>
+    <section class="section tight-top">
+      <div class="container">
+        <div class="plan-grid" id="planGrid"></div>
+
+        <div class="sub-form-wrap" id="subscribe">
+          <form class="form-card" id="subForm" novalidate>
+            <div class="form-step"><span><i data-lucide="repeat"></i></span><h2>Subscribe</h2></div>
+            <div class="plan-summary" id="planSummary"></div>
+            <div class="locked-note"><i data-lucide="lock"></i> You already have an active subscription — cancel it below to switch plans.</div>
+            <div class="field"><label>Plan</label><select id="subPlan"></select></div>
+            <div class="field-row">
+              <div class="field" id="f-subName"><label>Full Name <span class="req">*</span></label><input id="subName" placeholder="Your name" /><div class="error-msg">Enter your name.</div></div>
+              <div class="field" id="f-subMobile"><label>Mobile <span class="req">*</span></label><input id="subMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" /><div class="error-msg">Enter a valid mobile number.</div></div>
+            </div>
+            <div class="field" id="f-subAddress"><label>Delivery Address <span class="req">*</span></label><textarea id="subAddress" placeholder="House / flat, street, landmark"></textarea><div class="error-msg">Enter your address.</div></div>
+            <div class="field-row">
+              <div class="field" id="f-subArea"><label>Area <span class="req">*</span></label><select id="subArea"></select><div class="error-msg">Select your area.</div></div>
+              <div class="field"><label>RO Shop</label><select id="subShop"></select></div>
+            </div>
+            <div class="field-row three">
+              <div class="field"><label>Start date</label><input type="date" id="subStart" /></div>
+              <div class="field"><label>Time slot</label><select id="subSlot"><option>7:00 AM – 9:00 AM</option><option>9:00 AM – 12:00 PM</option><option>3:00 PM – 6:00 PM</option><option>6:00 PM – 9:00 PM</option></select></div>
+              <div class="field"><label>Cans per delivery</label><select id="subQty"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+            </div>
+            <div class="field" id="f-subDays"><label>Delivery days <span class="req">*</span></label>
+              <div class="day-picker">
+                <label><input type="checkbox" name="subDays" value="Mon" checked /><span>Mon</span></label>
+                <label><input type="checkbox" name="subDays" value="Tue" /><span>Tue</span></label>
+                <label><input type="checkbox" name="subDays" value="Wed" /><span>Wed</span></label>
+                <label><input type="checkbox" name="subDays" value="Thu" checked /><span>Thu</span></label>
+                <label><input type="checkbox" name="subDays" value="Fri" /><span>Fri</span></label>
+                <label><input type="checkbox" name="subDays" value="Sat" /><span>Sat</span></label>
+                <label><input type="checkbox" name="subDays" value="Sun" /><span>Sun</span></label>
+              </div>
+              <div class="error-msg">Pick at least one day.</div>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg"><i data-lucide="calendar-check"></i> Subscribe (demo)</button>
+            <p class="tiny muted center">After subscribing you can pay the first month by UPI or cancel anytime.</p>
+          </form>
+        </div>
+
+        <div class="card-soft" id="mysub">
+          <div class="map-head"><div><span class="eyebrow">My subscription</span><h3>Subscription details</h3></div></div>
+          <div id="mySubRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by script.js -->
+  <div id="footer-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="script.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
